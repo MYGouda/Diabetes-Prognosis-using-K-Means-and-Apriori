@@ -1,0 +1,102 @@
+A. Dataset structure
+Your dataset contains:
+Property	Result
+Observations	768
+Features	8
+Target	1
+Integer columns	7
+Float columns	2
+Missing values (NaN)	0
+
+The fact that there are no NaN values does not mean the dataset is complete.
+
+For example, a patient having a BMI of zero is not a valid medical measurement. Some missing measurements have been represented by zero.
+B. Zero-value investigation
+Your output gives us:
+Feature	Zero values	Percentage
+Glucose	5	0.65%
+BloodPressure	35	4.56%
+SkinThickness	227	29.56%
+Insulin	374	48.70%
+BMI	11	1.43%
+
+1. Interpretation of your histograms
+EDA visualization completed
+A. Pregnancies
+Right-skewed distribution
+- Most patients have between 0 and 6 pregnancies.
+- A smaller number have 10 or more.
+- This is a discrete count variable.
+- The distribution is positively skewed.
+Decision: Keep this feature. Do not treat zero pregnancies as missing.
+B. Glucose
+Approximately bell-shaped distribution
+- Most glucose measurements fall between approximately 80 and 150.
+- There are five zero measurements.
+- The distribution has some right skew.
+Decision: Investigate zero values and impute them rather than treating them as actual glucose measurements.
+C. BloodPressure
+Approximately normally distributed, with invalid zeros
+- Most measurements are between 60 and 85.
+- There is a noticeable spike at zero.
+- Some observations are above 100.
+Decision: Investigate the zero values. Retain legitimate high measurements unless there is evidence of data-entry errors.
+D. SkinThickness
+Zero-inflated distribution
+- There are 227 zero values.
+- Most nonzero measurements are between 20 and 40.
+- The distribution is not normally distributed.
+Decision: Treat zero as missing and investigate the effect of imputation.
+E. Insulin
+Major data quality concern
+- There are 374 zero values.
+- The distribution is heavily right-skewed.
+- Some measurements reach approximately 800.
+- A small number of observations have extremely high values.
+Decision: We need to investigate the outliers and missing values carefully.
+
+This feature is particularly important because nearly half its observations are zero.
+F. BMI
+Approximately bell-shaped distribution
+- Most measurements fall between 25 and 40.
+- There are 11 zero values.
+- Some observations are above 50.
+Decision: Treat zero as missing and investigate extreme values.
+G. DiabetesPedigreeFunction
+- Strongly right-skewed.
+- Most values are below 1.
+- A few observations are considerably higher.
+Decision: Keep the feature, but investigate its outliers before clustering.
+H. Age
+- Most patients are relatively young.
+- The distribution is positively skewed.
+- A smaller number of patients are older than 50.
+Decision: Keep the feature. Age is likely to be useful when profiling clusters.
+
+What can we conclude?
+1. Glucose has the strongest linear association with diabetes outcome.
+
+A correlation of 0.47 indicates a moderate positive linear relationship.
+
+2. BMI has a positive association.
+
+Patients with higher BMI tend to have higher diabetes outcome values in this dataset.
+
+3. Age and pregnancies are also positively associated.
+
+Both features may contribute useful information when identifying patient segments.
+
+4. Some features have relatively weak correlations.
+
+This doesn't mean we should remove them. Correlation only measures linear relationships and doesn't capture every useful pattern.
+Other interesting relationships
+- Pregnancies and Age: 0.54.
+- SkinThickness and Insulin: 0.44.
+- Glucose and Insulin: 0.33.
+
+What can we conclude from missing values counts?
+1. Insulin has the highest missing-value rate in both groups.
+2. SkinThickness also has substantial missingness.
+3. BloodPressure has a somewhat higher missing rate among diabetic patients.
+4. Glucose has very little missingness.
+5. BMI has a slightly higher missing rate among non-diabetic patients.
